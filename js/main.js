@@ -175,9 +175,13 @@ function selfPosition(e) {
   return parseInt(e.selfpos, 10) || 999;
 }
 
-// Author line for one entry; adds Lei Chang when the list is cut before his position
+// Author line for one entry; marks co-first authors with * and adds Lei Chang
+// when the list is cut before his position
 function authorLine(e) {
-  let line = formatAuthors(e.author || '');
+  const cofirst = (e.cofirst || '').split(/[,\s]+/).map(Number).filter(Boolean);
+  let line = formatAuthors(e.author || '').split(', ')
+    .map((name, i) => cofirst.includes(i + 1) ? name + '*' : name)
+    .join(', ');
   const pos = parseInt(e.selfpos, 10);
   if (!/Lei Chang/.test(line)) {
     if (pos) line = line.replace(/, et al\.$/, '') + ', \u2026, Lei Chang, et al.';
@@ -199,7 +203,7 @@ function renderPublications(entries) {
       return selfPosition(a) - selfPosition(b);
     });
 
-  const lis = sorted.map(e => {
+  const entryHtml = e => {
     const authors = authorLine(e);
     const venue = e.journal || (e.kind === 'patent' ? 'Patent' : '');
     const journal = venue ? `<span class="journal">${venue}</span>` : '';
@@ -211,12 +215,23 @@ function renderPublications(entries) {
       ? `<a href="https://doi.org/${e.doi}" target="_blank" rel="noopener">${e.title}</a>`
       : (e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.title}</a>` : e.title);
     return `<li><span>${authors.replace(/\.$/, '')}. ${title}${journal ? '. ' + journal : ''}${volIssuePages ? ', ' + volIssuePages : ''}${year}.</span></li>`;
-  }).join('');
+  };
+  const list = items => `<ol class="pub-list">${items.map(entryHtml).join('')}</ol>`;
+
+  // First-author and co-first-author papers, grouped by the BibTeX "selected" field
+  const groups = [['methods', 'Methods'], ['discoveries', 'Discoveries']]
+    .map(([key, label]) => [label, sorted.filter(e => e.selected === key)])
+    .filter(([, items]) => items.length)
+    .map(([label, items]) => `<h4 class="pub-group">${label}</h4>${list(items)}`)
+    .join('');
 
   section.innerHTML = `
     <div class="container">
       <h2>Publications</h2>
-      <ol class="pub-list">${lis}</ol>
+      ${groups ? `<h3 class="pub-heading">Selected first-author publications</h3>
+      <p class="pub-note">* Equal contribution</p>${groups}` : ''}
+      <h3 class="pub-heading pub-heading-all">All publications</h3>
+      ${list(sorted)}
     </div>`;
 }
 

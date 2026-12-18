@@ -303,6 +303,22 @@ section {
   padding-top: 0.15em;
 }
 
+.pub-heading { margin-bottom: 0.4rem; }
+
+.pub-heading-all { margin-top: 4rem; margin-bottom: 1rem; }
+
+.pub-note {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.pub-group {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin: 1.75rem 0 0.25rem;
+}
+
 .author-highlight {
   font-weight: 700;
   color: var(--dark);
