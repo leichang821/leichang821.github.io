@@ -5,7 +5,7 @@
 - Developed a single-cell sequencing method, called Droplet Hi-C, for scalable profiling of chromatin architecture in heterogeneous tissues, ecDNA and structural variations in cancer cells. (**Chang**, 2024)
 - Optimized Droplet Paired-Tag methods for joint profiling of histone modifications and transcriptome in single cells, and built up a team for generating human brain Droplet Paired-Tag dataset (> 5 millions single cells) for BRAIN Initiative Cell Atlas Network (BICAN). (**Chang**, 2026)
 - Applied Droplet Hi-C and Droplet Paired-Tag in studying human metabolic dysfunction-associated steatohepatitis. (Elison & **Chang** & Xie et al., medRxiv, 2025)
-- Applied Droplet Hi-C and Droplet Paired-Tag in studying human heart failure. (Xie & Tucciarone & Faraha & **Chang** et al., medRxiv, 2025)
+- Applied Droplet Hi-C and Droplet Paired-Tag in studying human heart failure. (Xie & Tucciarone & Farah & **Chang**, Science, 2026)
 
 
 ---
@@ -15,7 +15,7 @@
 - **role**: Co-PI in Dr. Xiaoying Fan’s lab
 ---
 - Developed a single-cell third generation sequencing-based multiomics method (transcriptome and whole genome sequencing) for uncovering the expression alternations governed by structural variations and ecDNA. (**Chang**, 2023)
-- Interrogated subclonal heterogeneity of liver cancer with single-cell multiomics analysis. (Zhang & Hu& Peng & Su & **Chang**, 2025)
+- Interrogated subclonal heterogeneity of liver cancer with single-cell multiomics analysis. (Zhang & Hu & Peng & Su & **Chang**, 2025)
 - Investigated the regulatory principles of m6A and histone modifications in the initiation and maintenance of chromatin compartmentalization. (In preparation)
 
 
@@ -38,5 +38,5 @@
 - **role**: Member of the Chinese Antarctic exploration team
 ---
 - Collected biological samples in the Fildes Peninsula, Antarctica
-- Give a report about the protective actions in the Great Wall station for Antarctic marine biological resources and environment in U.S.—China “Blue Ocean” Public Event.
+- Give a report about the protective actions in the Great Wall station for Antarctic marine biological resources and environment in U.S.-China “Blue Ocean” Public Event.
 

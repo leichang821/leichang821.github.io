@@ -170,29 +170,47 @@ function renderProjects(projects) {
     </div>`;
 }
 
-// Return the 0-based position of Lei Chang in the author list
-function changAuthorPosition(authorStr) {
-  if (!authorStr) return 999;
-  return authorStr.split(' and ').findIndex(a => /chang,?\s+l(ei)?[\s,;]?$/i.test(a.trim() + ' '));
+// Lei Chang's 1-based author position, from the BibTeX "selfpos" field
+function selfPosition(e) {
+  return parseInt(e.selfpos, 10) || 999;
+}
+
+// Author line for one entry; adds Lei Chang when the list is cut before his position
+function authorLine(e) {
+  let line = formatAuthors(e.author || '');
+  const pos = parseInt(e.selfpos, 10);
+  if (!/Lei Chang/.test(line)) {
+    if (pos) line = line.replace(/, et al\.$/, '') + ', \u2026, Lei Chang, et al.';
+    else if (e.selfpos) line += ', including Lei Chang';
+  }
+  return highlightSelf(line);
 }
 
 function renderPublications(entries) {
   const section = document.getElementById('publications');
 
+  // Hide preprints that have a published version, author corrections and hidden entries
   const sorted = entries
-    .filter(e => isChangAuthor(e.author || ''))
+    .filter(e => !e.supersededby && e.kind !== 'correction' && e.hidden !== 'true')
+    .filter(e => e.selfpos || isChangAuthor(e.author || ''))
     .sort((a, b) => {
       const yearDiff = (parseInt(b.year) || 0) - (parseInt(a.year) || 0);
       if (yearDiff !== 0) return yearDiff;
-      return changAuthorPosition(a.author) - changAuthorPosition(b.author);
+      return selfPosition(a) - selfPosition(b);
     });
 
   const lis = sorted.map(e => {
-    const authors = highlightSelf(formatAuthors(e.author || ''));
-    const journal = e.journal ? `<span class="journal">${e.journal}</span>` : '';
-    const volIssuePages = [e.volume, e.number ? `(${e.number})` : '', e.pages].filter(Boolean).join('');
+    const authors = authorLine(e);
+    const venue = e.journal || (e.kind === 'patent' ? 'Patent' : '');
+    const journal = venue ? `<span class="journal">${venue}</span>` : '';
+    const volIssuePages = e.kind === 'patent'
+      ? (e.number || '')
+      : [[e.volume, e.number ? `(${e.number})` : ''].join(''), e.pages].filter(Boolean).join(': ').replace(/--/g, '\u2013');
     const year = e.year ? `, ${e.year}` : '';
-    return `<li><span>${authors}. ${e.title}${journal ? '. ' + journal : ''}${volIssuePages ? ', ' + volIssuePages : ''}${year}.</span></li>`;
+    const title = e.doi
+      ? `<a href="https://doi.org/${e.doi}" target="_blank" rel="noopener">${e.title}</a>`
+      : (e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.title}</a>` : e.title);
+    return `<li><span>${authors.replace(/\.$/, '')}. ${title}${journal ? '. ' + journal : ''}${volIssuePages ? ', ' + volIssuePages : ''}${year}.</span></li>`;
   }).join('');
 
   section.innerHTML = `
